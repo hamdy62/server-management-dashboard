@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  web:
+    build: ./php
+    container_name: vulndash_web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    volumes:
+      - ./php/src:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: vulndash
+      DB_USER: vulndash_user
+      DB_PASS: vulndash_pass
+    networks:
+      - vulndash_net
+
+  db:
+    image: mysql:8.0
+    container_name: vulndash_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: vulndash
+      MYSQL_USER: vulndash_user
+      MYSQL_PASSWORD: vulndash_pass
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - vulndash_db_data:/var/lib/mysql
+    networks:
+      - vulndash_net
+
+networks:
+  vulndash_net:
+    driver: bridge
+
+volumes:
+  vulndash_db_data:

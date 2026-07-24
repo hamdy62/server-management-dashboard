@@ -1,0 +1,4 @@
+[2026-07-20 08:00:00] INFO  mysqld: ready for connections
+[2026-07-20 08:44:12] INFO  connection from 10.0.0.11 (web-prod-01)
+[2026-07-20 09:10:56] INFO  connection from 10.0.0.12 (web-prod-02)
+[2026-07-20 14:02:19] WARN  slow query detected: 3.2s
